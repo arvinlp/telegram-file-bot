@@ -4,10 +4,8 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Turn Telegram into Your Personal File Cloud</title>
 
-    <meta name="description"
-        content="Upload files to Telegram and turn them into permanent download links instantly. No cloud setup. No complexity. Just upload → link → share." />
+    <title>Telegram File Cloud Bot</title>
 
     <style>
         body {
@@ -19,26 +17,23 @@
         }
 
         .hero {
-            padding: 120px 20px;
-            background: radial-gradient(circle at top, #1d4ed8, transparent);
+            padding: 100px 20px;
         }
 
         h1 {
-            font-size: 48px;
-            margin-bottom: 20px;
+            font-size: 42px;
         }
 
         p {
-            font-size: 18px;
             color: #94a3b8;
-            max-width: 600px;
-            margin: 0 auto;
+            max-width: 700px;
+            margin: 10px auto;
         }
 
-        .cta {
-            margin-top: 30px;
+        .btn {
+            margin-top: 20px;
             display: inline-block;
-            padding: 14px 28px;
+            padding: 12px 22px;
             background: #38bdf8;
             color: black;
             font-weight: bold;
@@ -46,17 +41,30 @@
             text-decoration: none;
         }
 
+        .langs {
+            margin-top: 20px;
+        }
+
+        .langs button {
+            margin: 5px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: white;
+            cursor: pointer;
+        }
+
         .section {
-            padding: 80px 20px;
-            max-width: 900px;
-            margin: auto;
+            padding: 60px 20px;
         }
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-            margin-top: 40px;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            max-width: 900px;
+            margin: auto;
         }
 
         .card {
@@ -65,47 +73,106 @@
             border-radius: 12px;
             border: 1px solid #1e293b;
         }
-
-        footer {
-            padding: 40px;
-            color: #64748b;
-        }
     </style>
 </head>
 
 <body>
 
     <div class="hero">
-        <h1>📦 Turn Telegram into Your File Cloud</h1>
-        <p>Upload any file. Get a permanent download link instantly. No AWS. No complexity. Just pure simplicity ⚡</p>
-        <a class="cta" href="https://github.com/your-repo">⭐ View on GitHub</a>
-    </div>
 
-    <div class="section">
-        <h2>Why this exists?</h2>
-        <p>
-            Because file sharing shouldn't require S3, Firebase or complex backend setups.
+        <h1 id="title">📦 Telegram File Cloud Bot</h1>
+
+        <p id="desc">
+            Upload files and get instant download links ⚡
         </p>
+
+        <a class="btn" href="https://github.com/your-repo">GitHub</a>
+
+        <div class="langs">
+            <button onclick="setLang('en')">EN 🇬🇧</button>
+            <button onclick="setLang('fa')">FA 🇮🇷</button>
+            <button onclick="setLang('fr')">FR 🇫🇷</button>
+            <button onclick="setLang('ru')">RU 🇷🇺</button>
+            <button onclick="setLang('zh')">ZH 🇨🇳</button>
+        </div>
+
     </div>
 
     <div class="section">
-        <h2>🔥 Features</h2>
+        <h2 id="features-title">✨ Features</h2>
+
         <div class="grid">
-            <div class="card">📁 Upload any file</div>
-            <div class="card">🔗 Instant download links</div>
-            <div class="card">⚡ Ultra lightweight</div>
-            <div class="card">🧠 No cloud setup needed</div>
+            <div class="card" id="f1">Upload files</div>
+            <div class="card" id="f2">Instant links</div>
+            <div class="card" id="f3">Fast & lightweight</div>
+            <div class="card" id="f4">No setup needed</div>
         </div>
     </div>
 
-    <div class="section">
-        <h2>🚀 How it works</h2>
-        <p>Telegram → Bot → Storage → Link Generator → Shareable URL</p>
-    </div>
+    <script>
+        const content = {
+            en: {
+                title: "📦 Telegram File Cloud Bot",
+                desc: "Upload files and get instant download links ⚡",
+                features: "✨ Features",
+                f1: "📁 Upload any file",
+                f2: "🔗 Instant download links",
+                f3: "⚡ Fast & lightweight",
+                f4: "🧠 No complex setup"
+            },
 
-    <footer>
-        Built with ❤️ by Arvin • Indie Hacker Project
-    </footer>
+            fa: {
+                title: "📦 ربات فایل تلگرام",
+                desc: "فایل آپلود کن و لینک دانلود فوری بگیر ⚡",
+                features: "✨ امکانات",
+                f1: "📁 آپلود فایل",
+                f2: "🔗 لینک دانلود فوری",
+                f3: "⚡ سریع و سبک",
+                f4: "🧠 بدون تنظیمات پیچیده"
+            },
+
+            fr: {
+                title: "📦 Bot Cloud Telegram",
+                desc: "Téléchargez des fichiers et obtenez des liens instantanés ⚡",
+                features: "✨ Fonctionnalités",
+                f1: "📁 Téléversement de fichiers",
+                f2: "🔗 Liens instantanés",
+                f3: "⚡ Rapide et léger",
+                f4: "🧠 Aucune configuration complexe"
+            },
+
+            ru: {
+                title: "📦 Telegram файловый бот",
+                desc: "Загружайте файлы и получайте мгновенные ссылки ⚡",
+                features: "✨ Возможности",
+                f1: "📁 Загрузка файлов",
+                f2: "🔗 Мгновенные ссылки",
+                f3: "⚡ Быстро и легко",
+                f4: "🧠 Без сложной настройки"
+            },
+
+            zh: {
+                title: "📦 Telegram 文件云机器人",
+                desc: "上传文件并立即获取下载链接 ⚡",
+                features: "✨ 功能",
+                f1: "📁 文件上传",
+                f2: "🔗 即时下载链接",
+                f3: "⚡ 快速轻量",
+                f4: "🧠 无需复杂配置"
+            }
+        };
+
+        function setLang(lang) {
+            document.getElementById("title").innerText = content[lang].title;
+            document.getElementById("desc").innerText = content[lang].desc;
+            document.getElementById("features-title").innerText = content[lang].features;
+
+            document.getElementById("f1").innerText = content[lang].f1;
+            document.getElementById("f2").innerText = content[lang].f2;
+            document.getElementById("f3").innerText = content[lang].f3;
+            document.getElementById("f4").innerText = content[lang].f4;
+        }
+    </script>
 
 </body>
 
